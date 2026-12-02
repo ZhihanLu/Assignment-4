@@ -3,8 +3,11 @@
 int PLAYING;
 int surfaceY;
 int bottomY;
+int won;
+int lost;
 
 int gameState;
+int keyCount;
 
 PImage seaImage;
 PImage diverImage;
@@ -22,7 +25,7 @@ void setup(){
   frameRate(60);
   
   //restrict bottom and surface area
-  surfaeY=79;
+  surfaceY=79;
   bottomY=354;
   
   //upload images
@@ -55,7 +58,7 @@ void setup(){
   
   void draw(){
     //if game is in playing state, use updateGmae()
-    if (gameState==PlAYING){
+    if (gameState==PLAYING){
       updateGame();
     }
     
@@ -83,4 +86,52 @@ void setup(){
       //update diver location and create new fish
       void updateGame(){
         diver.update();
+        
+        if(gameState==PLAYING){
+          //reset key count to 0
+          //every chest only count for 1, will not repear counting
+          keyCount = 0;
+          
+          for(int i=0;i<chests.length;i++){
+            //if diver approach the chest,chest will open, in chest tab
+            chests[i].update(diver.position);
+            //if the chest is opened, add 1 key
+            if (chests[i].opened){
+              keyCount++;
+            }
+          }
+          //the win condition have 2 parts: collect 3 keys && return to the surface
+          if (keyCount == chests.length&& diver.position.y< surfaceY){
+            gameState = won;
+          }
+        }
+      }
+      
+      void drawKeys(){
+        //rotate the image
+        imageMode(CENTER);
+        for(int i=0;i<keyCount; i++){
+          pushMatrix();
+          //gap between each keys is 20
+          translate(width-65+i*20,22);
+          rotate(2.356);
+          image(keyImage,0,0,23,23);
+          popMatrix();
+        }
+        imageMode(CORNER);
+      }
+      
+      //check game win or lose
+      void drawResult(){
+        background(80,110,140);
+        fill(225);
+        textSize(44);
+        if (gameState==won){
+          text("YOU WIN !!", width / 2, 158);
+        } else {
+           text("GAME OVER", width / 2, 158);
+        }
+        textSize(21);
+        text("press R to restart", width / 2, 220);
+      }
         
