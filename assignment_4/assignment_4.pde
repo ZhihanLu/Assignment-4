@@ -20,6 +20,11 @@ Diver diver;
 Chest[] chests;
 Fish[] fish;
 
+boolean leftHeld;
+boolean rightHeld;
+boolean upHeld;
+boolean downHeld;
+
 void setup(){
   size(400,400);
   frameRate(60);
@@ -28,6 +33,11 @@ void setup(){
   surfaceY=79;
   bottomY=354;
   
+  //game state
+  PLAYING=0;
+  won=1;
+  lost=2;
+  
   //upload images
   seaImage =loadImage("background.png");
   diverImage=loadImage("Diver.png");
@@ -35,6 +45,7 @@ void setup(){
   closedChestImage=loadImage("chest.png");
   openChestImage=loadImage("chestOpen.png");
   keyImage=loadImage("key.png");
+  resetGame();
 }
 
   //to reset the game
@@ -54,6 +65,7 @@ void setup(){
       fish[i]=new Fish();
     }
     
+    gameState=PLAYING;
   }
   
   void draw(){
@@ -76,12 +88,16 @@ void setup(){
       for (int i=0; i<fish.length;i++){
       fish[i].display();
       }
-    }
+    
       
       //draw diver and keys
       diver.display();
-      
+      drawKeys();
+  } else {
+    drawResult();
   }
+  }
+
   
       //update diver location and create new fish
       void updateGame(){
@@ -133,5 +149,50 @@ void setup(){
         }
         textSize(21);
         text("press R to restart", width / 2, 220);
+      }
+      
+      void keyPressed(){
+        //press r to reset the game
+        if(key=='r'){
+          resetGame();
+          //press w/a/s/d to control the diver
+        }
+        
+        //press w to move up.
+        if(key=='w'){
+          upHeld = true;
+        }
+        
+        //press a to move left.
+        if (key=='a'){
+          leftHeld =true;
+        }
+        
+        //press s to move down.
+        if (key=='s'){
+          downHeld=true;
+        }
+        
+        //press d to move right.
+        if(key=='d'){
+          rightHeld=true;
+        }
+      }
+      
+      void keyReleased(){
+        if(key=='a'){
+          leftHeld=false;
+        }
+        
+        if(key=='d'){
+          rightHeld=false;
+        }
+        
+        if(key=='w'){
+          upHeld=false;
+        }
+        if (key=='s'){
+          downHeld=false;
+        }
       }
         
