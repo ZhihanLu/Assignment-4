@@ -90,7 +90,7 @@ void setup(){
       
       //draw 3 chests
       for(int i=0; i<chests.length;i++){
-        chest[i].display();
+        chests[i].display();
       }
       
       //draw 5 fishes
@@ -193,6 +193,7 @@ void setup(){
       void drawResult(){
         background(80,110,140);
         fill(225);
+          textAlign(CENTER, CENTER);
         textSize(44);
         if (gameState==won){
           text("YOU WIN !!", width / 2, 158);
