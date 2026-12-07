@@ -17,14 +17,15 @@ PImage closedChestImage;
 PImage openChestImage;
 PImage keyImage;
 
-Diver diver;
-Chest[] chests;
-Fish[] fish;
-
 boolean leftHeld;
 boolean rightHeld;
 boolean upHeld;
 boolean downHeld;
+
+Diver diver;
+Chest[] chests;
+Fish[] fish;
+
 
 void setup(){
   size(400,400);
