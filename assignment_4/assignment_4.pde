@@ -8,6 +8,7 @@ int lost;
 
 int gameState;
 int keyCount;
+int fishCountdown;
 
 PImage seaImage;
 PImage diverImage;
@@ -59,12 +60,19 @@ void setup(){
     chests[1]=new Chest(206,332);
     chests[2]=new Chest(331,246);
     
-    //create 5 fish
+    //create 5 fish, appeara randomly
     fish = new Fish[5];
      for (int i = 0; i < fish.length; i++) {
       fish[i]=new Fish();
     }
+
+    //cout down control when fish appear
+    fishCountdown=42;
     
+    //how many keys player collected
+    keyCount=0;
+    
+    //reset the game playing state.
     gameState=PLAYING;
   }
   
@@ -86,14 +94,17 @@ void setup(){
       
       //draw 5 fishes
       for (int i=0; i<fish.length;i++){
+        //check if the fish is active(true/false)
+        if (fish[i].active){
       fish[i].display();
+      }
       }
     
       
       //draw diver and keys
       diver.display();
       drawKeys();
-  } else {
+  } else {                      //if the game is not palying draw result.
     drawResult();
   }
   }
@@ -103,7 +114,47 @@ void setup(){
       void updateGame(){
         diver.update();
         
+        //frame Count decrease by 1 per framne.
+        fishCountdown--;
+        //check if countdown finished
+        if(fishCountdown<0){
+          //no fish is created now
+          boolean added =false;
+          
+          for (int i = 0; i < fish.length; i++) {
+      //check if the fish is not active
+  if (fish[i].active == false) {
+    //check if the fish is not added
+    if (added == false) {
+      //if both statement are true, spawn a new fish
+      fish[i].spawn();
+      //set added to true, no fishes will be created
+      added = true;
+    }
+  }
+}
+//spawn a new fish in around every 1 second
+    fishCountdown = int(random(35, 70));
+  }
+
+      for (int i = 0; i < fish.length; i++) {
+        
+         //check if fish is active
+        if (fish[i].active == true) {
+      
+      //check if game is playing state
         if(gameState==PLAYING){
+          //update the fish position
+          fish[i].update();
+          //check if the fish is still active
+          if(fish[i].active){
+            //check if fish hits the diver
+            fish[i].checkCollision(diver);
+          }
+        }
+        }
+      }
+      if (gameState == PLAYING) {
           //reset key count to 0
           //every chest only count for 1, will not repear counting
           keyCount = 0;
